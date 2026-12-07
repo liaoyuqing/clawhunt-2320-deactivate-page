@@ -1,0 +1,1 @@
+function () { const page = getCurrentPages().slice(-1)[0]; if (!page || typeof page.onWithdraw !== 'function') return { page: false }; page.onWithdraw(); return { opened: true, hasWithdraw: true }; }

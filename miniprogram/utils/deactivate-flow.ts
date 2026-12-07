@@ -6,7 +6,13 @@
  * 单元测试直接注入 mock，不依赖真机。
  */
 
-import type { DeactivateReason, DeactivateRequest, DeactivateSubmitResult, SubscribeState } from './types';
+import type {
+  DeactivateReason,
+  DeactivateRequest,
+  DeactivateSubmitResult,
+  SubscribeState,
+  WithdrawResult,
+} from './types';
 import { buildDeactivatePayload, createClientRequestId, type ConfirmGateState } from './confirm-gate';
 
 export interface FlowDeps {
@@ -100,6 +106,37 @@ export async function submitDeactivate(deps: FlowDeps, input: SubmitInput): Prom
     return { kind: 'ok', result, subscribe, loginCode };
   } catch (error) {
     return { kind: 'failed', message: (error as Error).message || '提交失败，请稍后重试' };
+  }
+}
+
+/** 撤回注销申请（AC5 撤回交互）的依赖：二次确认与撤回接口都由调用方注入 */
+export interface WithdrawDeps {
+  /** 二次确认弹窗；用户点「继续注销」或关闭弹窗时返回 false */
+  confirm: () => Promise<boolean>;
+  /** POST /api/mini/me/deactivate/withdraw */
+  withdraw: (applicationId: string) => Promise<WithdrawResult>;
+}
+
+/**
+ * 撤回编排：先二次确认，用户取消则绝不调用撤回接口；确认后才按申请单号调一次，
+ * 接口异常归约为 failed 不向上抛，页面只需按返回值提示。
+ */
+export async function runWithdraw(
+  deps: WithdrawDeps,
+  applicationId: string,
+): Promise<'cancelled' | 'ok' | 'failed'> {
+  let confirmed = false;
+  try {
+    confirmed = await deps.confirm();
+  } catch {
+    confirmed = false;
+  }
+  if (!confirmed) return 'cancelled';
+  try {
+    await deps.withdraw(applicationId);
+    return 'ok';
+  } catch {
+    return 'failed';
   }
 }
 

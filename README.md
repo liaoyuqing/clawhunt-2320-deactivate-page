@@ -65,7 +65,7 @@ npm run test             # vitest run
 npx vitest run
 ```
 
-最近一次结果：6 个测试文件 / 43 条用例全部通过（exit 0），`npx tsc --noEmit -p tsconfig.json` 无错误。
+最近一次结果：7 个测试文件 / 47 条用例全部通过（exit 0），`npx tsc --noEmit -p tsconfig.json` 无错误。
 四类验收项对应的用例：
 
 | AC | 测试文件 | 用例名 |
@@ -74,7 +74,7 @@ npx vitest run
 | AC2 | `tests/precheck.test.ts` | AC2-a 存在 blockers 时不能进入第三步；AC2-b blockers 清零后才允许进入第三步；AC2-c 加载中或检查失败时一律不放行；AC2-d 未结束报名 → /pages/me/signups/signups；AC2-e 未关闭咨询 → /pages/me/consults/consults；AC2-f 企业管理员 → 转人工入口 /pages/me/service/service 并带移交说明；AC2-g 三个跳转目标都在 app.json 的 pages 里真实存在；AC2-h 视图模型把待处理数量写进标题，warnings 全量保留 |
 | AC3 | `tests/confirm-gate.test.ts` | AC3-a 空输入时提交按钮不可点；AC3-b 输入近似但不相同的文案时提交按钮仍不可点；AC3-c 输入「确认注销」且已选原因时提交按钮才可点；AC3-d 未选原因时即便短语正确也不可点；选「其他」需补充说明；AC3-e 提交在途时按钮保持不可点，防重复提交；AC3-f 首尾空白不改变判定，reasonReady 覆盖四种原因 |
 | AC4 | `tests/submit-flow.test.ts` | AC4-a 提交请求体带 wx.login 新 code、选中原因与订阅授权结果；AC4-b 每次提交都现取 code，不复用上一次的 code；AC4-c 点击提交会调用订阅消息授权，请求体记录授权结果；AC4-c2 模板未配置时授权调用点返回 skipped，提交照常完成；AC4-d wx.login 失败时不发提交请求，也不吞掉订阅授权异常；AC4-e 短语不匹配或未选原因时不取 code、不发请求；AC4-f 订阅授权异常按 error 记录，提交仍继续；mockSubmitDeactivate 拒绝缺失 code 与不匹配短语 |
-| AC5 | `tests/status-view.test.ts` | submitted / processing / rejected / none 四态映射、时间格式与剩余天数、撤回二次确认文案、三步流程步骤门禁 |
+| AC5 | `tests/status-view.test.ts`、`tests/withdraw-flow.test.ts` | 状态视图：submitted / processing / rejected / none 四态映射、时间格式与剩余天数、撤回二次确认文案、三步流程步骤门禁；撤回交互：AC5-w1 取消二次确认不调用撤回接口（withdraw 调用 0 次、返回 cancelled）、AC5-w2 确认后按申请单号调一次撤回接口（入参 DA-2026-0917、返回 ok）、AC5-w3 撤回接口异常归约为 failed 不抛、AC5-w4 二次确认自身异常按取消处理 |
 | 装配 | `tests/page-contract.test.ts` | 页面已注册、四个本地组件挂载且 4 件套齐全、按 step 与 mode 互斥渲染、TDesign 组件前缀声明 |
 
 ## 截图取证
@@ -98,8 +98,18 @@ wechatide -c <client> simulator_screenshot --project <项目绝对路径> --path
 | `evidence/ac5-01-submitted.png` | submitted 状态视图 | `--query "state=submitted"` |
 | `evidence/ac5-02-processing.png` | processing 状态视图 | `--query "state=processing"` |
 | `evidence/ac5-03-rejected.png` | rejected 状态视图 | `--query "state=rejected"` |
+| `evidence/ac5-04-withdraw-confirm.png` | submitted 视图点「撤回申请」后的二次确认 | 先 `--query "state=submitted"`，再调页面 `onWithdraw`，等弹窗渲染后截图 |
+| `evidence/ac5-05-withdrawn.png` | 确认撤回后回到第一步 | 同上，确认弹窗后等待 1.2s，截图回到须知第一步 |
 
-AC 逐项实测值（含 AC3/AC4 的运行态回读）见 `docs/checks/ac-states.log`。
+AC 逐项实测值（含 AC3/AC4 的运行态回读与 AC5 撤回交互）见 `docs/checks/ac-states.log`。
+
+撤回两条截图的命令（弹窗由页面 `onWithdraw` 触发，自动化里直接调页面方法，等价于点击「撤回申请」）：
+
+```
+wechatide -c <client> simulator_open_page --project <项目绝对路径> --page pages/me/deactivate/deactivate --query "state=submitted"
+wechatide -c <client> automation_evaluate --project <项目绝对路径> --fn-source "<调用页面 onWithdraw 的函数字符串>"
+wechatide -c <client> simulator_screenshot --project <项目绝对路径> --path evidence/ac5-04-withdraw-confirm.png --optimize false
+```
 
 ## mock 接口与对接点
 
@@ -139,4 +149,4 @@ AC 逐项实测值（含 AC3/AC4 的运行态回读）见 `docs/checks/ac-states
 
 ## 数据说明
 
-页面内所有姓名、企业、手机号、单号均为虚构示例数据（如「林舟」「杭州云栖示例科技有限公司」「DA-2026-0917」），不涉及任何真实客户或个人信息。
+页面内所有姓名、企业、手机号、单号均为虚构示例数据（如「林舟」「示例企业」「示例会员空间」「DA-2026-0917」），不涉及任何真实客户或个人信息。

@@ -1,6 +1,6 @@
 Page({
   data: {
-    agent: '管家团队 · 云栖会员空间',
+    agent: '管家团队 · 示例会员空间',
   },
 
   onTransfer() {

@@ -14,7 +14,7 @@ npm install --registry=https://registry.npmmirror.com
 
 ```bash
 npx tsc --noEmit -p tsconfig.json   # 期望：无输出，exit 0
-npx vitest run                      # 期望：6 passed / 43 tests passed，exit 0
+npx vitest run                      # 期望：7 passed / 47 tests passed，exit 0
 ```
 
 ## 2. 导入工程并构建 npm
@@ -78,6 +78,18 @@ wechatide -c <client> simulator_open_page --project <项目绝对路径> --page 
 wechatide -c <client> simulator_screenshot --project <项目绝对路径> --path evidence/ac5-02-processing.png --optimize false
 wechatide -c <client> simulator_open_page --project <项目绝对路径> --page pages/me/deactivate/deactivate --query "state=rejected"
 wechatide -c <client> simulator_screenshot --project <项目绝对路径> --path evidence/ac5-03-rejected.png --optimize false
+
+# AC5 撤回二次确认：submitted 视图下调页面 onWithdraw，等弹窗渲染后截图
+$fn = Get-Content -Raw -Encoding UTF8 'docs/checks/evaluate-withdraw-open.js'
+wechatide -c <client> simulator_open_page --project <项目绝对路径> --page pages/me/deactivate/deactivate --query "state=submitted"
+wechatide -c <client> automation_evaluate --project <项目绝对路径> --fn-source $fn
+wechatide -c <client> simulator_screenshot --project <项目绝对路径> --path evidence/ac5-04-withdraw-confirm.png --optimize false
+
+# AC5 撤回成功后回到第一步：把 confirm 替换为「确认」的桩函数跑一次，再截图
+$fn = Get-Content -Raw -Encoding UTF8 'docs/checks/evaluate-withdraw-confirm.js'
+wechatide -c <client> simulator_open_page --project <项目绝对路径> --page pages/me/deactivate/deactivate --query "state=submitted"
+wechatide -c <client> automation_evaluate --project <项目绝对路径> --fn-source $fn
+wechatide -c <client> simulator_screenshot --project <项目绝对路径> --path evidence/ac5-05-withdrawn.png --optimize false
 ```
 
 每张截图前建议先 `simulator_refresh` 再 `simulator_open_page`，保证渲染完成后再截。

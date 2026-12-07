@@ -9,7 +9,14 @@ import {
   type PrecheckGateView,
 } from '../../../utils/precheck';
 import { confirmGateView, createClientRequestId, reasonReady } from '../../../utils/confirm-gate';
-import { STEPS, stepIndex, submitDeactivate, type StepKey, type SubmitOutcome } from '../../../utils/deactivate-flow';
+import {
+  STEPS,
+  runWithdraw,
+  stepIndex,
+  submitDeactivate,
+  type StepKey,
+  type SubmitOutcome,
+} from '../../../utils/deactivate-flow';
 import { toStatusView, WITHDRAW_CONFIRM, type StatusView } from '../../../utils/status-view';
 import {
   NOTICE_READY_HINT,
@@ -357,35 +364,51 @@ Page({
     wx.showToast({ title: outcome.message, icon: 'none' });
   },
 
+  /** 撤回：二次确认与撤回接口都交给 runWithdraw 编排，页面只按返回值提示 */
   onWithdraw() {
-    wx.showModal({
-      title: WITHDRAW_CONFIRM.title,
-      content: WITHDRAW_CONFIRM.content,
-      confirmText: WITHDRAW_CONFIRM.confirmText,
-      cancelText: WITHDRAW_CONFIRM.cancelText,
-      confirmColor: '#d54941',
-      success: (res) => {
-        if (!res.confirm || !this.data.record) return;
-        withdrawDeactivate(this.data.record.application_id || '')
-          .then((result) => {
-            const statusView = toStatusView({ record: result.record, now: new Date().toISOString() });
-            this.setData({
-              mode: statusView.mode,
-              record: result.record,
-              statusView,
-              step: 'notice',
-              stepIndex: 1,
-              noticeRead: false,
-              noticeHint: NOTICE_UNREAD_HINT,
-              phrase: '',
-              canSubmit: false,
+    const applicationId = (this.data.record && this.data.record.application_id) || '';
+    runWithdraw(
+      {
+        confirm: () =>
+          new Promise<boolean>((resolve) => {
+            wx.showModal({
+              title: WITHDRAW_CONFIRM.title,
+              content: WITHDRAW_CONFIRM.content,
+              confirmText: WITHDRAW_CONFIRM.confirmText,
+              cancelText: WITHDRAW_CONFIRM.cancelText,
+              confirmColor: '#d54941',
+              success: (res) => resolve(Boolean(res.confirm)),
+              fail: () => resolve(false),
             });
-            wx.showToast({ title: '已撤回注销申请', icon: 'success' });
-          })
-          .catch((error: Error) => {
-            wx.showToast({ title: error.message || '撤回失败，请重试', icon: 'none' });
-          });
+          }),
+        withdraw: withdrawDeactivate,
       },
+      applicationId,
+    ).then((outcome) => {
+      // 取证：留存本次撤回的编排结果，截图与日志可回读
+      this.setData({ lastWithdraw: { outcome, application_id: applicationId } } as Record<string, unknown>);
+      if (outcome === 'cancelled') {
+        wx.showToast({ title: '已取消撤回', icon: 'none' });
+        return;
+      }
+      if (outcome === 'failed') {
+        wx.showToast({ title: '撤回失败，请重试', icon: 'none' });
+        return;
+      }
+      const record = { status: 'none' as const };
+      const statusView = toStatusView({ record, now: new Date().toISOString() });
+      this.setData({
+        mode: statusView.mode,
+        record,
+        statusView,
+        step: 'notice',
+        stepIndex: 1,
+        noticeRead: false,
+        noticeHint: NOTICE_UNREAD_HINT,
+        phrase: '',
+        canSubmit: false,
+      });
+      wx.showToast({ title: '已撤回注销申请', icon: 'success' });
     });
   },
 

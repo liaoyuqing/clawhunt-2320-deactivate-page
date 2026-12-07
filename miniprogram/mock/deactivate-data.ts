@@ -1,5 +1,5 @@
 /**
- * 虚构的测试数据：会员「林舟」、所属虚拟会员空间「云栖会员空间」、虚拟企业「杭州云栖示例科技有限公司」。
+ * 虚构的测试数据：会员「林舟」、所属虚拟会员空间「示例会员空间」、虚拟企业「示例企业」（纯占位名，不含地域与公司后缀）。
  * 所有姓名、企业、编号、时间均为构造值，不对应任何真实个人或企业。
  */
 
@@ -8,8 +8,8 @@ import type { DeactivateRecord, PrecheckResult, ReasonOption } from '../utils/ty
 export const MOCK_MEMBER = {
   member_id: 'MB-2026-0417',
   nickname: '林舟',
-  org_name: '云栖会员空间',
-  company_name: '杭州云栖示例科技有限公司',
+  org_name: '示例会员空间',
+  company_name: '示例企业',
   is_enterprise_admin: true,
 };
 
@@ -57,7 +57,7 @@ export const MOCK_RECORDS: Record<string, DeactivateRecord> = {
     cooling_off_days: 15,
     expected_complete_at: '2026-11-17T14:26:00+08:00',
     reviewed_at: '2026-11-06T11:40:00+08:00',
-    reject_reason: '检测到该账号仍是「杭州云栖示例科技有限公司」的企业管理员，需先在工作台完成管理员移交后再提交注销。',
+    reject_reason: '检测到该账号仍是「示例企业」的企业管理员，需先在工作台完成管理员移交后再提交注销。',
   },
 };
 

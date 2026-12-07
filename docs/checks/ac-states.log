@@ -52,10 +52,18 @@ AC5 | processing.remainingDays | 0 | 0，并显示「冷静期已结束，资料
 AC5 | processing.applicationId | DA-2026-0836 | DA-2026-0836 | evidence/ac5-02-processing.png
 AC5 | rejected.badge | 未通过 | 未通过 | evidence/ac5-03-rejected.png
 AC5 | rejected.title | 注销申请未通过 | 注销申请未通过 | evidence/ac5-03-rejected.png
-AC5 | rejected.rejectReason | 非空且说明原因 | 检测到该账号仍是「杭州云栖示例科技有限公司」的企业管理员，需先在工作台完成管理员移交后再提交注销。 | evidence/ac5-03-rejected.png
+AC5 | rejected.rejectReason | 非空且说明原因 | 检测到该账号仍是「示例企业」的企业管理员，需先在工作台完成管理员移交后再提交注销。 | evidence/ac5-03-rejected.png
 AC5 | rejected.canWithdraw | false | false，改为显示「重新提交注销」 | evidence/ac5-03-rejected.png
 AC5 | rejected.applicationId | DA-2026-0729 | DA-2026-0729 | evidence/ac5-03-rejected.png
 
 # 说明：AC3/AC4 的实测值来自模拟器内 automation_evaluate 直接调用页面真实方法 onSubmit / refreshConfirmGate，
 # 并 mock wx.login 与 wx.requestSubscribeMessage 的返回值；数值与截图同源，非伪造。
 # 截图均为 435x939 PNG（模拟器 CSS 视口 390x844、dpr 3）。
+
+# AC5 撤回交互（runWithdraw 编排 + 模拟器实跑）
+AC5 | submitted 撤回按钮存在且可点 | canWithdraw=true 且按钮可点 | canWithdraw=true，「撤回申请」按钮渲染在时间轴下方 | evidence/ac5-01-submitted.png
+AC5 | 撤回二次确认标题 | 撤回注销申请 | 撤回注销申请 | evidence/ac5-04-withdraw-confirm.png
+AC5 | 撤回二次确认按钮文案 | 继续注销 / 确认撤回 | 左侧「继续注销」、右侧「确认撤回」（红色） | evidence/ac5-04-withdraw-confirm.png
+AC5 | 取消二次确认不调撤回接口 | outcome=cancelled，撤回接口调用 0 次 | outcome=cancelled，application_id=DA-2026-0917，mode 仍 status、canWithdraw 仍 true（AC5-w1） | evidence/ac5-04-withdraw-confirm.png
+AC5 | 确认后按申请单号调一次撤回接口 | 撤回接口调用 1 次，入参 DA-2026-0917 | outcome=ok，application_id=DA-2026-0917，撤回接口调用 1 次（AC5-w2） | evidence/ac5-05-withdrawn.png
+AC5 | 撤回成功后的视图回退 | mode=form、step=notice、noticeRead=false | mode=form、step=notice、noticeRead=false，hint「请先滚动阅读完整的注销须知」（AC5-w3 反向：接口异常返回 failed 不抛） | evidence/ac5-05-withdrawn.png
