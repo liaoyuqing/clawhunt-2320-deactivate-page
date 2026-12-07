@@ -66,4 +66,5 @@ AC5 | 撤回二次确认标题 | 撤回注销申请 | 撤回注销申请 | evide
 AC5 | 撤回二次确认按钮文案 | 继续注销 / 确认撤回 | 左侧「继续注销」、右侧「确认撤回」（红色） | evidence/ac5-04-withdraw-confirm.png
 AC5 | 取消二次确认不调撤回接口 | outcome=cancelled，撤回接口调用 0 次 | outcome=cancelled，application_id=DA-2026-0917，mode 仍 status、canWithdraw 仍 true（AC5-w1） | evidence/ac5-04-withdraw-confirm.png
 AC5 | 确认后按申请单号调一次撤回接口 | 撤回接口调用 1 次，入参 DA-2026-0917 | outcome=ok，application_id=DA-2026-0917，撤回接口调用 1 次（AC5-w2） | evidence/ac5-05-withdrawn.png
-AC5 | 撤回成功后的视图回退 | mode=form、step=notice、noticeRead=false | mode=form、step=notice、noticeRead=false，hint「请先滚动阅读完整的注销须知」（AC5-w3 反向：接口异常返回 failed 不抛） | evidence/ac5-05-withdrawn.png
+AC5 | 撤回成功后的视图回退 | mode=form、step=notice、noticeRead=false | mode=form、step=notice、noticeRead=false，hint「请先滚动阅读完整的注销须知」（AC5-w2 确认分支） | evidence/ac5-05-withdrawn.png
+AC5 | 撤回接口异常 | 归约为 failed，不抛异常 | AC5-w3：withdraw reject 后 `runWithdraw` resolve 为 failed，页面 toast「撤回失败，请重试」，视图不变 | tests/withdraw-flow.test.ts
