@@ -1,0 +1,1 @@
+function () { const page = getCurrentPages().slice(-1)[0]; return { step: page.data.step, stack: getCurrentPages().map(function (p) { return p.route; }) }; }

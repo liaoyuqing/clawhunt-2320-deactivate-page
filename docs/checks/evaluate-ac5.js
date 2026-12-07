@@ -1,0 +1,1 @@
+function () { const page = getCurrentPages().slice(-1)[0]; const v = page.data.statusView || {}; return { mode: page.data.mode, status: v.status, badge: v.badge, title: v.title, deadline: v.deadlineText, remaining: v.remainingDays, canWithdraw: v.canWithdraw, rejectReason: v.rejectReason || '', appId: v.applicationId }; }

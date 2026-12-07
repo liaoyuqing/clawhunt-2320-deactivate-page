@@ -1,0 +1,1 @@
+function () { const pages = getCurrentPages(); const page = pages[pages.length - 1]; const calls = []; const rawNav = wx.navigateTo; wx.navigateTo = function (opt) { calls.push(opt.url); if (opt.success) { opt.success({}); } }; try { page.onBlockerHandle({ detail: { code: 'open_signups' } }); } finally { wx.navigateTo = rawNav; } return { route: page.route, navCalls: calls }; }

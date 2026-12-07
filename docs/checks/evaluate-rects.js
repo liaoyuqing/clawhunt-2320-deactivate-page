@@ -1,0 +1,1 @@
+function () { const page = getCurrentPages().slice(-1)[0]; const names = ['step-precheck','step-notice','step-confirm','status-view']; const out = {}; names.forEach(function (n) { out[n] = page.selectComponent('.' + n) ? 'found' : 'null'; }); const sc = page.selectComponent('.step-precheck'); return { bySelector: out, compKeys: sc ? Object.keys(sc) .slice(0, 10) : [] }; }

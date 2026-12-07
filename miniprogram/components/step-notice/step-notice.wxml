@@ -1,0 +1,33 @@
+<view class="sn">
+  <view class="sn__title">注销前请完整阅读</view>
+  <view class="sn__sub">以下后果在冷静期结束后自动生效，请逐条确认。</view>
+
+  <view class="sn__list">
+    <view class="sn__item" wx:for="{{consequences}}" wx:key="title">
+      <view class="sn__dot"></view>
+      <view class="sn__body">
+        <view class="sn__item-title">{{item.title}}</view>
+        <view class="sn__item-detail">{{item.detail}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="sn__cooling">
+    <view class="sn__cooling-title">冷静期 {{coolingDays}} 天</view>
+    <view class="sn__cooling-text">提交申请后 {{coolingDays}} 天内可随时撤回，期满后账号与资料将被清除且不可恢复。</view>
+  </view>
+
+  <view class="sn__section-title">注销会带来哪些影响</view>
+  <text class="sn__para">{{detailText}}</text>
+
+  <view class="sn__section-title">冷静期如何计算</view>
+  <text class="sn__para">{{coolingText}}</text>
+
+  <view class="sn__section-title">资料如何处理</view>
+  <text class="sn__para">{{cleanText}}</text>
+
+  <view class="sn__section-title">还能反悔吗</view>
+  <text class="sn__para">{{withdrawText}}</text>
+
+  <view class="sn__foot">{{footer}}</view>
+</view>

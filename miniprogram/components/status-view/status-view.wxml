@@ -1,0 +1,50 @@
+<view class="sv sv--{{view.tone}}">
+  <view class="sv__badge">{{view.badge}}</view>
+  <view class="sv__title">{{view.title}}</view>
+
+  <view class="sv__deadline" wx:if="{{view.status !== 'rejected'}}">
+    <view class="sv__deadline-text">{{view.deadlineText}}</view>
+    <view class="sv__days" wx:if="{{view.status === 'submitted' && view.remainingDays > 0}}">
+      剩余 <text class="sv__days-num">{{view.remainingDays}}</text> 天
+    </view>
+    <view class="sv__days sv__days--plain" wx:elif="{{view.status === 'processing'}}">冷静期已结束，资料清除中</view>
+  </view>
+
+  <view class="sv__desc">{{view.description}}</view>
+
+  <view class="sv__reject" wx:if="{{view.status === 'rejected'}}">
+    <view class="sv__reject-title">未通过原因</view>
+    <view class="sv__reject-text">{{view.rejectReason}}</view>
+  </view>
+
+  <view class="sv__meta" wx:if="{{view.applicationId}}">申请单号 {{view.applicationId}}</view>
+
+  <view class="sv__timeline">
+    <view class="sv__node {{view.status === 'submitted' ? 'sv__node--on' : 'sv__node--done'}}">
+      <view class="sv__dot"></view>
+      <view class="sv__node-text">申请已提交</view>
+    </view>
+    <view class="sv__line"></view>
+    <view class="sv__node {{view.status === 'processing' ? 'sv__node--on' : view.status === 'submitted' ? '' : 'sv__node--done'}}">
+      <view class="sv__dot"></view>
+      <view class="sv__node-text">冷静期结束</view>
+    </view>
+    <view class="sv__line"></view>
+    <view class="sv__node {{view.status === 'processing' ? 'sv__node--on' : ''}}">
+      <view class="sv__dot"></view>
+      <view class="sv__node-text">资料清除</view>
+    </view>
+  </view>
+
+  <view class="sv__actions">
+    <view class="sv__action" wx:if="{{view.canWithdraw}}" bind:tap="onWithdraw">
+      <t-button size="large" theme="default" variant="outline" block>撤回申请</t-button>
+    </view>
+    <view class="sv__action" wx:if="{{view.canReapply}}" bind:tap="onReapply">
+      <t-button size="large" theme="primary" block>重新提交注销</t-button>
+    </view>
+    <view class="sv__action" bind:tap="onService">
+      <t-button size="large" theme="default" variant="text" block>联系管家团队</t-button>
+    </view>
+  </view>
+</view>

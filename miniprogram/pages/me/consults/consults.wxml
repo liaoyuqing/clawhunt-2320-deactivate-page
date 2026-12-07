@@ -1,0 +1,10 @@
+<view class="page">
+  <view class="head">进行中的咨询 <text class="head__num">{{open.length}}</text> 个</view>
+  <t-cell-group theme="card">
+    <t-cell wx:for="{{open}}" wx:key="id" title="{{item.topic}}" description="{{item.last}} · {{item.at}}" />
+  </t-cell-group>
+  <view class="foot">
+    <t-button size="large" theme="primary" block bind:tap="onCloseAll">结束全部咨询</t-button>
+    <view class="foot__hint">结束后即可回到注销流程重新检查。</view>
+  </view>
+</view>

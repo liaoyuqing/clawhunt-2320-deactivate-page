@@ -1,0 +1,1 @@
+function () { const page = getCurrentPages().slice(-1)[0]; return { noticeRead: page.data.noticeRead, metrics: page.data.noticeMetrics, hint: page.data.noticeHint }; }

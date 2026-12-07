@@ -1,0 +1,8 @@
+<view class="page">
+  <t-cell-group theme="card" title="账号与隐私">
+    <t-cell title="隐私与注销" description="注销须知、前置检查与冷静期状态" arrow url="/pages/me/deactivate/deactivate" />
+    <t-cell title="消息偏好" description="订阅消息与活动提醒" />
+    <t-cell title="手机号与微信绑定" description="已绑定 {{maskedPhone}}" />
+  </t-cell-group>
+  <view class="tip">注销前建议先阅读「隐私与注销」中的后果说明，冷静期内可随时撤回。</view>
+</view>

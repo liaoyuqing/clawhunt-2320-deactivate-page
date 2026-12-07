@@ -1,0 +1,78 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+  box-sizing: border-box;
+  background: #f4f5f7;
+}
+
+.steps {
+  flex: none;
+  padding: 24rpx 24rpx 8rpx;
+  background: #ffffff;
+  border-bottom: 1rpx solid #f0f1f3;
+}
+
+.view {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.body-scroll {
+  flex: 1;
+  min-height: 0;
+  height: 0;
+}
+
+.notice-scroll {
+  flex: 1;
+  min-height: 0;
+  height: 0;
+}
+
+.bar {
+  flex: none;
+  padding: 8rpx 32rpx calc(24rpx + env(safe-area-inset-bottom));
+  background: #ffffff;
+  border-top: 1rpx solid #eceef1;
+}
+
+.bar__hint {
+  font-size: 24rpx;
+  margin-bottom: 10rpx;
+}
+
+.bar__hint--warn {
+  color: #d54941;
+}
+
+.bar__hint--ok {
+  color: #1a7f45;
+}
+
+.bar__row {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.bar__ghost {
+  flex: none;
+  padding: 0 24rpx;
+  font-size: 28rpx;
+  color: #5c626b;
+}
+
+.bar__btn {
+  flex: 1;
+  min-width: 0;
+}
+
+.loading {
+  padding: 80rpx 32rpx;
+  color: #8a9099;
+  font-size: 26rpx;
+}

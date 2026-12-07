@@ -1,0 +1,18 @@
+{
+  "pages": [
+    "pages/me/deactivate/deactivate",
+    "pages/me/settings/settings",
+    "pages/me/signups/signups",
+    "pages/me/consults/consults",
+    "pages/me/service/service"
+  ],
+  "window": {
+    "navigationBarTitleText": "隐私与注销",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f4f5f7"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

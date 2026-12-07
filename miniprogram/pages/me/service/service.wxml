@@ -1,0 +1,11 @@
+<view class="page">
+  <view class="hero">
+    <view class="hero__title">联系管家团队</view>
+    <view class="hero__text">企业管理员移交、注销审核与冷静期问题，都可以在这里转人工处理。</view>
+  </view>
+  <t-cell-group theme="card">
+    <t-cell title="在线转人工" description="工作日 9:00 - 18:00，平均 3 分钟接入" arrow bind:tap="onTransfer" />
+    <t-cell title="留言给管家团队" description="非工作时间留言，次日回复" arrow bind:tap="onLeaveMessage" />
+  </t-cell-group>
+  <view class="tip">转人工时请说明「需要移交企业管理员权限」，管家会协助你在工作台完成移交。</view>
+</view>

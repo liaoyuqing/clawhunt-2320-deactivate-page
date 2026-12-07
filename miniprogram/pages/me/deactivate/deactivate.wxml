@@ -1,0 +1,114 @@
+<view class="page">
+  <view class="steps" wx:if="{{mode === 'form'}}">
+    <t-steps current="{{stepIndex - 1}}" theme="default" layout="horizontal">
+      <t-step-item title="注销须知" content="后果与冷静期" />
+      <t-step-item title="前置检查" content="逐项确认" />
+      <t-step-item title="确认提交" content="输入确认短语" />
+    </t-steps>
+  </view>
+
+  <view class="loading" wx:if="{{loading}}">正在加载注销状态…</view>
+
+  <block wx:elif="{{mode === 'form'}}">
+    <block wx:if="{{step === 'notice'}}">
+      <scroll-view
+        id="notice-scroll"
+        class="notice-scroll"
+        scroll-y
+        enhanced
+        show-scrollbar="{{false}}"
+        lower-threshold="24"
+        bind:scroll="onNoticeScroll"
+        bind:scrolltolower="onNoticeLower"
+      >
+        <step-notice
+          consequences="{{consequences}}"
+          cooling-days="{{coolingDays}}"
+          footer="{{noticeFooter}}"
+          detail-text="{{noticeTexts.detail}}"
+          cooling-text="{{noticeTexts.cooling}}"
+          clean-text="{{noticeTexts.data}}"
+          withdraw-text="{{noticeTexts.withdraw}}"
+        />
+      </scroll-view>
+      <view class="bar">
+        <view id="notice-next" class="bar__btn" bind:tap="onNoticeNext">
+          <t-button theme="primary" size="large" block disabled="{{!noticeRead}}">
+            {{noticeRead ? '下一步' : '请先滚动阅读到底部'}}
+          </t-button>
+        </view>
+        <view class="bar__hint {{noticeRead ? 'bar__hint--ok' : 'bar__hint--warn'}}">{{noticeHint}}</view>
+      </view>
+    </block>
+
+    <block wx:elif="{{step === 'precheck'}}">
+      <scroll-view class="body-scroll" scroll-y enhanced show-scrollbar="{{false}}">
+        <step-precheck
+          class="view"
+          loading="{{precheckLoading}}"
+          error="{{precheckError}}"
+          blocker-views="{{blockerViews}}"
+          warning-views="{{warningViews}}"
+          checked-at="{{checkedAt}}"
+          can-next="{{canEnterConfirm}}"
+          gate-reason="{{precheckReason}}"
+          bind:handle="onBlockerHandle"
+          bind:retry="loadPrecheck"
+        />
+      </scroll-view>
+      <view class="bar">
+        <view class="bar__row">
+          <view id="precheck-back" class="bar__ghost" bind:tap="onPrecheckBack">上一步</view>
+          <view id="precheck-next" class="bar__btn" bind:tap="onPrecheckNext">
+            <t-button theme="primary" size="large" block disabled="{{!canEnterConfirm}}">
+              {{canEnterConfirm ? '下一步' : '请先处理阻断项'}}
+            </t-button>
+          </view>
+        </view>
+        <view class="bar__hint bar__hint--warn">{{precheckReason}}</view>
+      </view>
+    </block>
+
+    <block wx:else>
+      <scroll-view class="body-scroll" scroll-y enhanced show-scrollbar="{{false}}">
+        <step-confirm
+          class="view"
+          reasons="{{reasons}}"
+          reason="{{reason}}"
+          reason-text="{{reasonText}}"
+          phrase="{{phrase}}"
+          phrase-error="{{phraseError}}"
+          hint="{{confirmHint}}"
+          can-submit="{{canSubmit}}"
+          submitting="{{submitting}}"
+          subscribe-label="{{subscribeLabel}}"
+          bind:reasonchange="onReasonChange"
+          bind:reasontextchange="onReasonTextChange"
+          bind:phrasechange="onPhraseChange"
+          bind:submit="onSubmit"
+          bind:back="onConfirmBack"
+        />
+      </scroll-view>
+      <view class="bar">
+        <view class="bar__row">
+          <view id="confirm-back" class="bar__ghost" bind:tap="onConfirmBack">上一步</view>
+          <view id="confirm-submit" class="bar__btn" bind:tap="onSubmit">
+            <t-button theme="danger" size="large" block disabled="{{!canSubmit}}" loading="{{submitting}}">
+              {{submitting ? '提交中…' : '提交注销申请'}}
+            </t-button>
+          </view>
+        </view>
+        <view class="bar__hint bar__hint--warn">{{confirmHint}}</view>
+      </view>
+    </block>
+  </block>
+
+  <status-view
+    wx:else
+    class="view"
+    view="{{statusView}}"
+    bind:withdraw="onWithdraw"
+    bind:reapply="onReapply"
+    bind:service="onContactService"
+  />
+</view>

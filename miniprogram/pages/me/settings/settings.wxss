@@ -1,0 +1,2 @@
+.page { padding: 24rpx 0; }
+.tip { margin: 24rpx 32rpx; font-size: 24rpx; color: #8a9099; line-height: 1.6; }

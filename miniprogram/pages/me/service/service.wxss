@@ -1,0 +1,5 @@
+.page { padding: 24rpx 0; }
+.hero { padding: 32rpx; background: #ffffff; }
+.hero__title { font-size: 38rpx; font-weight: 600; }
+.hero__text { margin-top: 12rpx; font-size: 25rpx; color: #8a9099; line-height: 1.6; }
+.tip { margin: 24rpx 32rpx; font-size: 23rpx; color: #b0b6bd; line-height: 1.6; }

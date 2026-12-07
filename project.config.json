@@ -1,0 +1,92 @@
+{
+  "description": "会员空间平台 · 注销申请页（三步流程与冷静期状态）",
+  "projectname": "clawhunt-2320-deactivate-page",
+  "appid": "wxe31bc806057b0c24",
+  "compileType": "miniprogram",
+  "miniprogramRoot": "miniprogram/",
+  "srcMiniprogramRoot": "miniprogram/",
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": false,
+    "newFeature": true,
+    "coverView": true,
+    "nodeModules": false,
+    "autoAudits": false,
+    "showShadowRootInWxmlPanel": true,
+    "scopeDataCheck": false,
+    "uglifyFileName": false,
+    "checkInvalidKey": true,
+    "checkSiteMap": true,
+    "uploadWithSourceMap": true,
+    "compileHotReLoad": true,
+    "lazyloadPlaceholderEnable": false,
+    "useStaticServer": false,
+    "useCompilerPlugins": [
+      "typescript"
+    ],
+    "packNpmManually": true,
+    "packNpmRelationList": [
+      {
+        "packageJsonPath": "./package.json",
+        "miniprogramNpmDistDir": "./miniprogram/"
+      }
+    ],
+    "ignoreUploadUnusedFiles": true,
+    "compileWorklet": false,
+    "minifyWXSS": true,
+    "minifyWXML": true,
+    "localPlugins": false,
+    "disableUseStrict": false,
+    "condition": false,
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    }
+  },
+  "condition": {
+    "miniprogram": {
+      "list": [
+        {
+          "name": "注销流程（未提交）",
+          "pathName": "pages/me/deactivate/deactivate",
+          "query": "state=none",
+          "scene": null
+        },
+        {
+          "name": "状态视图 submitted",
+          "pathName": "pages/me/deactivate/deactivate",
+          "query": "state=submitted",
+          "scene": null
+        },
+        {
+          "name": "状态视图 processing",
+          "pathName": "pages/me/deactivate/deactivate",
+          "query": "state=processing",
+          "scene": null
+        },
+        {
+          "name": "状态视图 rejected",
+          "pathName": "pages/me/deactivate/deactivate",
+          "query": "state=rejected",
+          "scene": null
+        },
+        {
+          "name": "前置检查（含 blockers）",
+          "pathName": "pages/me/deactivate/deactivate",
+          "query": "state=none&step=precheck",
+          "scene": null
+        }
+      ]
+    }
+  },
+  "simulatorPluginLibVersion": {},
+  "packOptions": {
+    "ignore": [],
+    "include": []
+  },
+  "editorSetting": {}
+}

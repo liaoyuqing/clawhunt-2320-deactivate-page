@@ -1,0 +1,54 @@
+<view class="sp">
+  <view class="sp__title">前置检查</view>
+  <view class="sp__sub">逐项确认账号当前状态，全部处理完成才能继续。</view>
+
+  <view class="sp__state" wx:if="{{loading}}">
+    <t-loading theme="circular" size="24rpx" text="正在检查注销条件…" />
+  </view>
+
+  <view class="sp__state sp__state--error" wx:elif="{{error}}">
+    <view class="sp__error-text">{{error}}</view>
+    <view class="sp__retry" bind:tap="onRetry">重新检查</view>
+  </view>
+
+  <block wx:else>
+    <view class="sp__count" wx:if="{{precheck}}">
+      阻断项 <text class="sp__num">{{blockerViews.length}}</text> 条 · 提醒 <text class="sp__num">{{warningViews.length}}</text> 条
+    </view>
+
+    <view class="sp__blockers" wx:if="{{blockerViews.length > 0}}">
+      <view class="sp__blocker" wx:for="{{blockerViews}}" wx:key="code">
+        <view class="sp__blocker-head">
+          <view class="sp__tag">阻断</view>
+          <view class="sp__blocker-title">{{item.title}}</view>
+        </view>
+        <view class="sp__blocker-detail">{{item.detail}}</view>
+        <view class="sp__notice" wx:if="{{item.notice}}">{{item.notice}}</view>
+        <view
+          id="blocker-{{item.code}}"
+          class="sp__blocker-action"
+          hover-class="sp__blocker-action--hover"
+          data-code="{{item.code}}"
+          bind:tap="onHandle"
+        >{{item.action_text}}</view>
+      </view>
+    </view>
+
+    <view class="sp__clear" wx:if="{{precheck && blockerViews.length === 0}}">
+      <view class="sp__clear-title">前置条件已满足</view>
+      <view class="sp__clear-text">可以继续进行注销原因确认。</view>
+    </view>
+
+    <view class="sp__warnings" wx:if="{{warningViews.length > 0}}">
+      <view class="sp__warnings-title">提醒（不影响继续）</view>
+      <view class="sp__warning" wx:for="{{warningViews}}" wx:key="code">
+        <view class="sp__warning-title">{{item.title}}</view>
+        <view class="sp__warning-detail">{{item.detail}}</view>
+      </view>
+    </view>
+
+    <view class="sp__checked">检查时间 {{checkedAt}}</view>
+  </block>
+
+  <view class="sp__hint">{{gateReason}}</view>
+</view>

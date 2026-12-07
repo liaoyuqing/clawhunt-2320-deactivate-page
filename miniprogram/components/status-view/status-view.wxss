@@ -1,0 +1,147 @@
+.sv {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 40rpx 32rpx 24rpx;
+  box-sizing: border-box;
+}
+
+.sv__badge {
+  align-self: flex-start;
+  padding: 6rpx 20rpx;
+  border-radius: 999rpx;
+  font-size: 24rpx;
+  background: #fff7e6;
+  color: #ad6800;
+}
+
+.sv--processing .sv__badge {
+  background: #e8f1ff;
+  color: #0052d9;
+}
+
+.sv--rejected .sv__badge {
+  background: #fdecee;
+  color: #d54941;
+}
+
+.sv__title {
+  margin-top: 20rpx;
+  font-size: 44rpx;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.sv__deadline {
+  margin-top: 24rpx;
+  background: #ffffff;
+  border-radius: 20rpx;
+  padding: 24rpx;
+}
+
+.sv__deadline-text {
+  font-size: 30rpx;
+  font-weight: 500;
+}
+
+.sv__days {
+  margin-top: 10rpx;
+  font-size: 26rpx;
+  color: #8a9099;
+}
+
+.sv__days-num {
+  font-size: 44rpx;
+  font-weight: 600;
+  color: #d54941;
+  margin: 0 6rpx;
+}
+
+.sv__days--plain {
+  color: #0052d9;
+}
+
+.sv__desc {
+  margin-top: 16rpx;
+  font-size: 25rpx;
+  color: #8a9099;
+  line-height: 1.7;
+}
+
+.sv__reject {
+  margin-top: 24rpx;
+  background: #fff1f0;
+  border: 1rpx solid #f5c2c0;
+  border-radius: 20rpx;
+  padding: 24rpx;
+}
+
+.sv__reject-title {
+  font-size: 26rpx;
+  color: #d54941;
+  font-weight: 600;
+}
+
+.sv__reject-text {
+  margin-top: 8rpx;
+  font-size: 25rpx;
+  color: #8a4a47;
+  line-height: 1.7;
+}
+
+.sv__meta {
+  margin-top: 16rpx;
+  font-size: 23rpx;
+  color: #b0b6bd;
+}
+
+.sv__timeline {
+  display: flex;
+  align-items: center;
+  margin-top: 32rpx;
+  padding: 0 8rpx;
+}
+
+.sv__node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 160rpx;
+}
+
+.sv__dot {
+  width: 20rpx;
+  height: 20rpx;
+  border-radius: 50%;
+  background: #d9dde3;
+}
+
+.sv__node--done .sv__dot {
+  background: #07c160;
+}
+
+.sv__node--on .sv__dot {
+  background: #d54941;
+  box-shadow: 0 0 0 8rpx #fdecee;
+}
+
+.sv__node-text {
+  margin-top: 12rpx;
+  font-size: 22rpx;
+  color: #8a9099;
+  text-align: center;
+}
+
+.sv__line {
+  flex: 1;
+  height: 2rpx;
+  background: #e7e9ec;
+  margin-bottom: 32rpx;
+}
+
+.sv__actions {
+  margin-top: 40rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}

@@ -1,0 +1,1 @@
+function () { const page = getCurrentPages().slice(-1)[0]; return new Promise(function (resolve) { page.setData({ reason: 'privacy_concern', phrase: '确认注销' }, function () { page.refreshConfirmGate(); resolve({ canSubmit: page.data.canSubmit, hint: page.data.confirmHint, phrase: page.data.phrase, reason: page.data.reason }); }); }); }

@@ -1,0 +1,12 @@
+{
+  "navigationBarTitleText": "隐私与注销",
+  "usingComponents": {
+    "t-button": "tdesign-miniprogram/button/button",
+    "t-steps": "tdesign-miniprogram/steps/steps",
+    "t-step-item": "tdesign-miniprogram/step-item/step-item",
+    "step-notice": "/components/step-notice/step-notice",
+    "step-precheck": "/components/step-precheck/step-precheck",
+    "step-confirm": "/components/step-confirm/step-confirm",
+    "status-view": "/components/status-view/status-view"
+  }
+}

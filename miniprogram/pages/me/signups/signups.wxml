@@ -1,0 +1,12 @@
+<view class="page">
+  <view class="head">未结束的报名 <text class="head__num">{{open.length}}</text> 场</view>
+  <t-cell-group theme="card">
+    <t-cell wx:for="{{open}}" wx:key="id" title="{{item.title}}" description="{{item.when}} · {{item.place}}">
+      <t-tag slot="note" theme="warning" variant="light">进行中</t-tag>
+    </t-cell>
+  </t-cell-group>
+  <view class="foot">
+    <t-button size="large" theme="primary" block bind:tap="onCancelAll">全部取消报名</t-button>
+    <view class="foot__hint">取消后即可回到注销流程重新检查。</view>
+  </view>
+</view>

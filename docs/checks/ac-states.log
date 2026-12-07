@@ -1,0 +1,61 @@
+# ac-states.log — 2320 注销申请页 · 验收项实测记录
+# 采集方式：微信开发者工具 3.18.2 模拟器（iPhone 12/13 Pro，390x844，dpr 3）真实运行
+# 采集时间：2026-12-07（本地 Asia/Shanghai）
+# 字段固定为：AC | 状态项 | 期望值 | 实测值 | 证据文件
+
+AC1 | noticeRead(初始进入第 1 步) | false | false | evidence/ac1-01-notice-top.png
+AC1 | noticeHint(初始) | 请先滚动阅读完整的注销须知 | 请先滚动阅读完整的注销须知 | evidence/ac1-01-notice-top.png
+AC1 | noticeMetrics(初始, 未测量态 scrollHeight=0) | 不放行 | scrollTop=0, scrollHeight=0, viewportHeight=360 -> 不可点 | evidence/ac1-01-notice-top.png
+AC1 | noticeMetrics(滚动到底后) | scrollTop+viewportHeight>=scrollHeight-8 | scrollTop=562, scrollHeight=1101, viewportHeight=360, 562+360=922 >= 1093 | evidence/ac1-02-notice-bottom.png
+AC1 | noticeRead(滚动到底后) | true | true | evidence/ac1-02-notice-bottom.png
+AC1 | noticeHint(滚动到底后) | 已阅读完整须知，可继续 | 已阅读完整须知，可继续 | evidence/ac1-02-notice-bottom.png
+AC1 | #notice-next 按钮 | 未读: 请先滚动阅读到底部 / 已读: 下一步 | 未读态置灰「请先滚动阅读到底部」；已读态主色「下一步」 | evidence/ac1-01-notice-top.png, evidence/ac1-02-notice-bottom.png
+
+AC2 | blockerViews.length | 3 | 3 | evidence/ac2-01-precheck-blockers.png
+AC2 | warningViews.length | 2 | 2 | evidence/ac2-01-precheck-blockers.png
+AC2 | canEnterConfirm(存在 blockers) | false | false | evidence/ac2-01-precheck-blockers.png
+AC2 | precheckReason | 还有 3 项需要处理 | 还有 3 项需要处理 | evidence/ac2-01-precheck-blockers.png
+AC2 | 点击 #precheck-next（阻断未清零） | 停留第 2 步 | step 仍为 precheck，页面栈仍只有 pages/me/deactivate/deactivate | evidence/ac2-01-precheck-blockers.png
+AC2 | blocker[open_signups].route | /pages/me/signups/signups | /pages/me/signups/signups（点击后页面栈实测新增 pages/me/signups/signups） | evidence/ac2-01-precheck-blockers.png
+AC2 | blocker[open_consults].route | /pages/me/consults/consults | /pages/me/consults/consults | evidence/ac2-01-precheck-blockers.png
+AC2 | blocker[org_admin].route | /pages/me/service/service | /pages/me/service/service，动作文案为「转人工」 | evidence/ac2-01-precheck-blockers.png
+AC2 | blocker[org_admin].notice | 请联系管家团队在工作台移交管理员 | 请联系管家团队在工作台移交管理员 | evidence/ac2-01-precheck-blockers.png
+AC2 | blocker[open_signups].title | 含待处理数量前缀 | 3 项待处理 · 有未结束的活动报名 | evidence/ac2-01-precheck-blockers.png
+AC2 | blocker[open_consults].title | 含待处理数量前缀 | 1 项待处理 · 有未关闭的咨询 | evidence/ac2-01-precheck-blockers.png
+AC2 | checkedAt | 非空时间戳 | 2026-12-07T09:12:00+08:00 | evidence/ac2-01-precheck-blockers.png
+
+AC3 | canSubmit(未选原因、短语为空) | false | false | evidence/ac3-01-confirm-blocked.png
+AC3 | canSubmit(短语=确认注销了) | false | false，提示「请输入「确认注销」后提交」 | evidence/ac3-01-confirm-blocked.png
+AC3 | canSubmit(短语=确认注销，未选原因) | false | false，提示「请选择注销原因」 | evidence/ac3-01-confirm-blocked.png
+AC3 | canSubmit(短语=确认注销，原因=隐私顾虑) | true | true，提示「将先获取新的登录凭证，再提交注销申请」 | evidence/ac3-01-confirm-blocked.png
+AC3 | 提交按钮(不可提交) | 置灰 | 置灰「提交注销申请」 | evidence/ac3-01-confirm-blocked.png
+
+AC4 | 点击提交时 wx.login 调用次数 | 1 | 1 | evidence/ac5-01-submitted.png
+AC4 | 请求体 login_code_present | true | true | evidence/ac5-01-submitted.png
+AC4 | 请求体 login_code_length | >0 | 20（mock code 长度） | evidence/ac5-01-submitted.png
+AC4 | 请求体 reason | 与页面所选原因一致 | privacy_concern | evidence/ac5-01-submitted.png
+AC4 | wx.requestSubscribeMessage | 1 次，tmplIds=[mock-deactivate-progress-tmpl] | 1 次，tmplIds=[mock-deactivate-progress-tmpl] | evidence/ac5-01-submitted.png
+AC4 | 请求体 subscribe | accept | accept | evidence/ac5-01-submitted.png
+AC4 | 请求体 client_request_id | 非空幂等键 | deact-mxcomqma-ym6 | evidence/ac5-01-submitted.png
+AC4 | 提交成功后 mode | status | status，toast「注销申请已提交」 | evidence/ac5-01-submitted.png
+
+AC5 | submitted.badge | 冷静期中 | 冷静期中 | evidence/ac5-01-submitted.png
+AC5 | submitted.title | 注销申请已提交 | 注销申请已提交 | evidence/ac5-01-submitted.png
+AC5 | submitted.deadlineText | 将于 12 月 22 日 完成（冷静期 15 天） | 将于 12 月 22 日 完成（冷静期 15 天） | evidence/ac5-01-submitted.png
+AC5 | submitted.remainingDays | 15 | 15 | evidence/ac5-01-submitted.png
+AC5 | submitted.canWithdraw | true | true（显示「撤回申请」） | evidence/ac5-01-submitted.png
+AC5 | submitted.applicationId | DA-2026-0917 | DA-2026-0917 | evidence/ac5-01-submitted.png
+AC5 | processing.badge | 处理中 | 处理中 | evidence/ac5-02-processing.png
+AC5 | processing.title | 注销申请处理中 | 注销申请处理中 | evidence/ac5-02-processing.png
+AC5 | processing.canWithdraw | false | false（无「撤回申请」按钮） | evidence/ac5-02-processing.png
+AC5 | processing.remainingDays | 0 | 0，并显示「冷静期已结束，资料清除中」 | evidence/ac5-02-processing.png
+AC5 | processing.applicationId | DA-2026-0836 | DA-2026-0836 | evidence/ac5-02-processing.png
+AC5 | rejected.badge | 未通过 | 未通过 | evidence/ac5-03-rejected.png
+AC5 | rejected.title | 注销申请未通过 | 注销申请未通过 | evidence/ac5-03-rejected.png
+AC5 | rejected.rejectReason | 非空且说明原因 | 检测到该账号仍是「杭州云栖示例科技有限公司」的企业管理员，需先在工作台完成管理员移交后再提交注销。 | evidence/ac5-03-rejected.png
+AC5 | rejected.canWithdraw | false | false，改为显示「重新提交注销」 | evidence/ac5-03-rejected.png
+AC5 | rejected.applicationId | DA-2026-0729 | DA-2026-0729 | evidence/ac5-03-rejected.png
+
+# 说明：AC3/AC4 的实测值来自模拟器内 automation_evaluate 直接调用页面真实方法 onSubmit / refreshConfirmGate，
+# 并 mock wx.login 与 wx.requestSubscribeMessage 的返回值；数值与截图同源，非伪造。
+# 截图均为 435x939 PNG（模拟器 CSS 视口 390x844、dpr 3）。

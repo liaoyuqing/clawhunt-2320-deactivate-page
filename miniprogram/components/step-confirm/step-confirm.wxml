@@ -1,0 +1,56 @@
+<view class="sc">
+  <view class="sc__title">确认提交</view>
+  <view class="sc__sub">提交前请选择注销原因，并逐字输入确认短语。</view>
+
+  <view class="sc__section">
+    <view class="sc__label">注销原因</view>
+    <view class="sc__reasons">
+      <view
+        wx:for="{{reasons}}"
+        wx:key="value"
+        class="sc__reason {{reason === item.value ? 'sc__reason--active' : ''}}"
+        data-value="{{item.value}}"
+        bind:tap="onReasonTap"
+      >
+        <view class="sc__reason-radio {{reason === item.value ? 'sc__reason-radio--on' : ''}}"></view>
+        <view class="sc__reason-body">
+          <view class="sc__reason-label">{{item.label}}</view>
+          <view class="sc__reason-hint" wx:if="{{item.hint}}">{{item.hint}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="sc__other" wx:if="{{reason === 'other'}}">
+      <t-textarea
+        value="{{reasonText}}"
+        maxlength="120"
+        placeholder="补充说明（必填）"
+        data-field="reasonText"
+        bind:change="onReasonTextChange"
+      />
+      <view class="sc__counter">{{reasonText.length}}/120</view>
+    </view>
+  </view>
+
+  <view class="sc__section">
+    <view class="sc__label">请输入「{{confirmPhrase}}」以确认</view>
+    <view id="confirm-phrase" class="sc__phrase {{phraseError ? 'sc__phrase--error' : ''}}">
+      <t-input
+        value="{{phrase}}"
+        placeholder="{{confirmPhrase}}"
+        status="{{phraseError ? 'error' : 'default'}}"
+        bind:change="onPhraseChange"
+      />
+    </view>
+    <view class="sc__error" wx:if="{{phraseError}}">{{phraseError}}</view>
+    <view class="sc__tip">注销不可恢复，冷静期内可撤回。</view>
+  </view>
+
+  <view class="sc__subscribe">
+    <view class="sc__subscribe-title">注销进度通知</view>
+    <view class="sc__subscribe-text">提交时会请求「注销进度」订阅消息授权，审核结果与冷静期结束提醒会通过微信通知你。</view>
+    <view class="sc__subscribe-state">当前授权状态：{{subscribeLabel}}</view>
+  </view>
+
+  <view class="sc__hint">{{hint}}</view>
+</view>

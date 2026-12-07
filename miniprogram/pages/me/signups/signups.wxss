@@ -1,0 +1,5 @@
+.page { padding: 24rpx 0; }
+.head { padding: 0 32rpx 16rpx; font-size: 26rpx; color: #5c626b; }
+.head__num { font-weight: 600; color: #d54941; }
+.foot { padding: 32rpx; }
+.foot__hint { margin-top: 16rpx; font-size: 23rpx; color: #8a9099; text-align: center; }
